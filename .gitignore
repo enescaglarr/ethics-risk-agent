@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+kb/index.json
+kb/index.npy
+audit_log.csv
