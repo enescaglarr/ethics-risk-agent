@@ -1,6 +1,6 @@
 # Ethics AI Agent
 
-**Live demo:** https://enescaglar.com/#/demo/gift-conflict-prioritizer
+**Live demo:** https://enescaglar.com/demo/gift-conflict-prioritizer/
 
 Ethics AI Agent is a gift & conflict-of-interest risk prioritizer for employee ethics declarations. It reads a free-text statement (e.g. *"I received a ₺5,000 gift card from a supplier"*, *"My cousin just became one of our vendors"*) and returns a category, a risk level, the policy criteria that fired, red flags, and a policy-cited justification. It pairs a deterministic rule engine with a small Gemini-embedding knowledge base over policy text and an optional LLM layer (Gemini or Groq), all behind a Streamlit dashboard with a persistent audit log.
 
