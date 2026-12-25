@@ -12,8 +12,8 @@ For anyone who just wants the commands — see the [Detailed Setup Guide](#detai
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/enescaglarr/Ethics-AI-Agent.git
-cd Ethics-AI-Agent
+git clone https://github.com/enescaglarr/ethics-risk-agent.git
+cd ethics-risk-agent
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -47,8 +47,8 @@ The code uses `str | None` and `list[...]` type syntax, so Python 3.9 or older w
 ### 2. Clone the repo and install Python dependencies
 
 ```bash
-git clone https://github.com/enescaglarr/Ethics-AI-Agent.git
-cd Ethics-AI-Agent
+git clone https://github.com/enescaglarr/ethics-risk-agent.git
+cd ethics-risk-agent
 python3 -m venv .venv
 ```
 
@@ -222,7 +222,7 @@ Generated and gitignored at runtime: `.env`, `kb/index.json`, `kb/index.npy`, `a
 
 ### Knowledge base without Bedrock
 
-On bootcamp day the knowledge base was a Bedrock KB built on the *dataset*, so retrieval surfaced similarly-worded statements with their (noisy) labels. Here the KB holds **policy text** instead. `ingest.py` embeds each clause once with `gemini-embedding-001`; at query time only the declaration is embedded and the top-4 clauses by cosine similarity are passed to the LLM, which cites them by id. That is the "which policy clause?" requirement of the brief, and it is what a Bedrock `retrieve_and_generate` call does — in ~100 lines of numpy. Measured: index build 2.2 s for 20 clauses, query ~0.4 s (network), rule engine ~10 ms, LLM ~4 s.
+On bootcamp day the knowledge base was a Bedrock KB built on the *dataset*, so retrieval surfaced similarly-worded statements with their (noisy) labels. Here the KB holds **policy text** instead. `ingest.py` embeds each clause once with `gemini-embedding-001`; at query time only the declaration is embedded and the top-4 clauses by cosine similarity are passed to the LLM, which cites them by id. That is the "which policy clause?" requirement of the brief, and it is what a Bedrock `retrieve_and_generate` call does — in about 150 lines of numpy. Measured: index build 2.2 s for 20 clauses, query ~0.4 s (network), rule engine ~10 ms, LLM ~4 s.
 
 ### LLM layer
 
@@ -230,7 +230,7 @@ The LLM is deliberately narrow: it may relabel Gift ↔ Conflict or escalate Neu
 
 ### Dataset note
 
-`Ethical_Risk_Statements_v5.xlsx` is synthetic and should not be treated as ground truth: 1,255 rows but only **258 unique statements**; the `Justification` column is independent of the statement; 25 *Neutral* rows are labelled *High*; and a fourth category, `Relationship`, exists that the brief doesn't define. Against the 258 unique statements the rule engine agrees on **category 100%** of the time and on **risk ~28%** — roughly chance for three classes, which is what random labels look like. The dataset is kept as a corpus of realistic statements, not as labels.
+`Ethical_Risk_Statements_v5.xlsx` is synthetic and should not be treated as ground truth: 1,255 rows but only **258 unique statements**; the `Justification` column is independent of the statement; 25 *Neutral* rows are labelled *High*; and a fourth category, `Relationship`, exists that the brief doesn't define. Against the 258 unique statements the rule engine agrees on **category 100%** of the time and on **risk ~29%** — roughly chance for three classes, which is what random labels look like. The dataset is kept as a corpus of realistic statements, not as labels.
 
 ### The original brief (summary)
 
